@@ -1,0 +1,89 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { layers } from '../data/taxonomy';
+
+const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const countByArea = posts.reduce<Record<string, number>>((acc, p) => {
+  acc[p.data.area] = (acc[p.data.area] ?? 0) + 1;
+  return acc;
+}, {});
+const recent = posts.slice(0, 6);
+---
+<Base>
+  <section class="container hero">
+    <h1>AI를 바닥부터 다시 짓는 노트</h1>
+    <p class="muted lead">
+      수식, 비트 레이아웃, 메모리 이동까지 내려가서 AI 시스템의 각 개념을 정리합니다.
+      모든 글은 아래 5개 층, 17개 영역 중 정확히 한 곳에 속합니다.
+    </p>
+  </section>
+
+  <section class="container map">
+    {layers.map((layer) => (
+      <div class:list={['layer', `layer-${layer.id}`]}>
+        <div class="layer-head">
+          <span class="layer-id mono">{layer.id}</span>
+          <div>
+            <h2>{layer.name}</h2>
+            <p class="muted q">{layer.question}</p>
+          </div>
+        </div>
+        <div class="areas">
+          {layer.areas.map((area) => {
+            const n = countByArea[area.id] ?? 0;
+            return (
+              <a href={`/areas/${area.id}/`} class:list={['area', { empty: n === 0 }]}>
+                <div class="area-top">
+                  <span class="area-badge">{area.id}</span>
+                  <span class="count mono">{n}편</span>
+                </div>
+                <h3>{area.name}</h3>
+                <p class="muted">{area.summary}</p>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    ))}
+  </section>
+
+  {recent.length > 0 && (
+    <section class="container recent">
+      <h2>최근 글</h2>
+      <PostList posts={recent} />
+    </section>
+  )}
+</Base>
+
+<style>
+  .hero { padding: 56px 20px 28px; }
+  h1 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); line-height: 1.25; margin: 0 0 14px; letter-spacing: -0.02em; }
+  .lead { max-width: 640px; font-size: 1.05rem; margin: 0; }
+
+  .map { display: grid; gap: 28px; padding-top: 20px; padding-bottom: 20px; }
+  .layer { border-top: 2px solid currentColor; padding-top: 16px; }
+  .layer-head { display: flex; gap: 14px; align-items: baseline; margin-bottom: 14px; }
+  .layer-id { font-size: 1.6rem; font-weight: 700; line-height: 1; }
+  .layer-head h2 { margin: 0; font-size: 1.2rem; color: var(--text); }
+  .q { margin: 0; font-size: 14px; }
+
+  .areas { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+  .area {
+    display: block; padding: 14px 16px; border-radius: var(--radius);
+    background: var(--surface); border: 1px solid var(--line);
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .area:hover { text-decoration: none; border-color: currentColor; transform: translateY(-1px); }
+  .area.empty h3 { color: var(--muted); }
+  .area-top { display: flex; justify-content: space-between; align-items: center; }
+  .count { font-size: 12px; color: var(--muted); }
+  .area h3 { margin: 8px 0 4px; font-size: 1rem; color: var(--text); }
+  .area p { margin: 0; font-size: 13.5px; line-height: 1.55; }
+
+  .recent { margin-top: 40px; }
+  .recent h2 { font-size: 1.2rem; margin: 0 0 4px; }
+</style>

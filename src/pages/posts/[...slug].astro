@@ -1,0 +1,60 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { areaById, layerOf } from '../../data/taxonomy';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const area = areaById(post.data.area)!;
+const layer = layerOf(post.data.area)!;
+const toc = headings.filter((h) => h.depth === 2);
+const fmt = (d: Date) =>
+  d.toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Seoul' });
+---
+<Base title={post.data.title} description={post.data.description}>
+  <article class="narrow">
+    <header class="post-head">
+      <a href={`/areas/${area.id}/`} class:list={['crumb', `layer-${layer.id}`]}>
+        <span class="area-badge">{area.id}</span>
+        <span>{area.name}</span>
+      </a>
+      <h1>{post.data.title}</h1>
+      <p class="muted desc">{post.data.description}</p>
+      <p class="muted date">
+        <time datetime={post.data.date.toISOString()}>{fmt(post.data.date)}</time>
+        {post.data.updated && <span> · 수정 {fmt(post.data.updated)}</span>}
+      </p>
+    </header>
+
+    {toc.length > 2 && (
+      <nav class="toc">
+        <p class="toc-title">목차</p>
+        <ol>
+          {toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+        </ol>
+      </nav>
+    )}
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Base>
+
+<style>
+  .post-head { padding: 40px 0 24px; border-bottom: 1px solid var(--line); margin-bottom: 28px; }
+  .crumb { display: inline-flex; gap: 8px; align-items: center; font-size: 14px; }
+  .crumb:hover { text-decoration: none; }
+  h1 { font-size: clamp(1.7rem, 4vw, 2.2rem); line-height: 1.3; margin: 14px 0 10px; letter-spacing: -0.02em; }
+  .desc { font-size: 1.05rem; margin: 0 0 12px; }
+  .date { font-size: 14px; margin: 0; }
+  .toc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; margin-bottom: 32px; font-size: 15px; }
+  .toc-title { margin: 0 0 6px; font-weight: 600; }
+  .toc ol { margin: 0; padding-left: 1.3em; }
+  .toc a { color: var(--text); }
+</style>

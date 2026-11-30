@@ -1,0 +1,84 @@
+---
+import 'katex/dist/katex.min.css';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const siteTitle = 'Rex의 Low-Level AI 노트';
+const { title, description = 'AI 직무에 필요한 개념을 수식과 하드웨어 수준까지 내려가 정리하는 기술 블로그' } = Astro.props;
+const fullTitle = title ? `${title} | ${siteTitle}` : siteTitle;
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/', label: '지도' },
+  { href: '/posts/', label: '전체 글' },
+  { href: '/about/', label: '소개' },
+];
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container bar">
+        <a class="brand" href="/">
+          <span class="brand-mark mono">rex</span><span class="brand-sub">low-level AI notes</span>
+        </a>
+        <nav>
+          {nav.map((n) => (
+            <a href={n.href} class:list={[{ active: isActive(n.href) }]}>{n.label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <span class="muted">© {new Date().getFullYear()} Rex · </span>
+        <a href="https://github.com/rexyang54">GitHub</a>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: saturate(150%) blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 58px; gap: 16px; }
+  .brand { display: flex; align-items: baseline; gap: 10px; color: var(--text); text-decoration: none; }
+  .brand-mark { font-weight: 700; font-size: 18px; }
+  .brand-sub { font-size: 13px; color: var(--muted); }
+  nav { display: flex; gap: 18px; font-size: 15px; }
+  nav a { color: var(--muted); }
+  nav a.active, nav a:hover { color: var(--text); text-decoration: none; }
+  main { min-height: calc(100vh - 160px); }
+  .site-footer { border-top: 1px solid var(--line); margin-top: 80px; padding: 28px 0; font-size: 14px; }
+  @media (max-width: 560px) {
+    .brand-sub { display: none; }
+  }
+</style>

@@ -1,0 +1,43 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { areaById, layerOf } from '../data/taxonomy';
+
+interface Props {
+  posts: CollectionEntry<'posts'>[];
+  showArea?: boolean;
+}
+const { posts, showArea = true } = Astro.props;
+const fmt = (d: Date) =>
+  d.toLocaleDateString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'Asia/Seoul' });
+---
+<ul class="post-list">
+  {posts.map((p) => {
+    const area = areaById(p.data.area);
+    const layer = layerOf(p.data.area);
+    return (
+      <li>
+        <a href={`/posts/${p.id}/`} class="item">
+          <div class="meta">
+            {showArea && <span class:list={['area-badge', `layer-${layer?.id}`]}>{p.data.area}</span>}
+            {showArea && <span class="muted area-name">{area?.name}</span>}
+            <time class="muted mono" datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time>
+          </div>
+          <h3>{p.data.title}</h3>
+          <p class="muted">{p.data.description}</p>
+        </a>
+      </li>
+    );
+  })}
+</ul>
+
+<style>
+  .post-list { list-style: none; padding: 0; margin: 0; }
+  .post-list li { border-bottom: 1px solid var(--line); }
+  .item { display: block; padding: 20px 0; color: var(--text); }
+  .item:hover { text-decoration: none; }
+  .item:hover h3 { color: var(--accent); }
+  .meta { display: flex; align-items: center; gap: 8px; font-size: 13px; flex-wrap: wrap; }
+  .area-name { margin-right: auto; }
+  h3 { margin: 6px 0 4px; font-size: 1.12rem; line-height: 1.45; transition: color 0.15s; }
+  p { margin: 0; font-size: 15px; line-height: 1.6; }
+</style>
