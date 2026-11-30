@@ -2,7 +2,7 @@
 import Blog from '../../layouts/Blog.astro';
 import PostList from '../../components/PostList.astro';
 import { categories, categoryById, groupById, groupColorIndex } from '../../data/categories';
-import { getPublishedPosts } from '../../lib/posts';
+import { getPublishedPosts, groupByChapter } from '../../lib/posts';
 
 export function getStaticPaths() {
   return [
@@ -15,9 +15,9 @@ const { id } = Astro.params;
 const all = await getPublishedPosts();
 const cat = categoryById(id);
 const group = groupById(cat?.group);
-const posts = (cat ? all.filter((p) => p.data.category === id) : all.filter((p) => !categoryById(p.data.category))).sort(
-  (a, b) => (a.data.order ?? 1e9) - (b.data.order ?? 1e9) || a.data.date.valueOf() - b.data.date.valueOf(),
-);
+const posts = cat ? all.filter((p) => p.data.category === id) : all.filter((p) => !categoryById(p.data.category));
+const chapters = groupByChapter(posts);
+const hasChapters = chapters.some((c) => c.chapter !== '');
 const title = cat ? cat.name : '미분류';
 ---
 <Blog active={id} title={title} description={cat?.description}>
@@ -29,7 +29,17 @@ const title = cat ? cat.name : '미분류';
     </div>
     {cat?.description && <p class="muted desc">{cat.description}</p>}
   </header>
-  <PostList posts={posts} showCategory={false} />
+
+  {posts.length === 0 || !hasChapters ? (
+    <PostList posts={chapters.flatMap((c) => c.posts)} showCategory={false} />
+  ) : (
+    chapters.map((c) => (
+      <section class="chapter">
+        <h2>{c.chapter || '기타'}</h2>
+        <PostList posts={c.posts} showCategory={false} />
+      </section>
+    ))
+  )}
 </Blog>
 
 <style>
@@ -40,4 +50,6 @@ const title = cat ? cat.name : '미분류';
   .cid { margin-right: 10px; }
   .row span { font-size: 13px; }
   .desc { margin: 6px 0 0; font-size: 14.5px; }
+  .chapter { margin-top: 26px; }
+  .chapter h2 { font-size: 1.05rem; margin: 0 0 8px; }
 </style>

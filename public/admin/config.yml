@@ -42,6 +42,16 @@ collections:
         value_field: "categories.*.id"
         search_fields: ["categories.*.id", "categories.*.name"]
         display_fields: ["categories.*.id", "categories.*.name"]
+      - label: 목차
+        name: chapter
+        widget: string
+        required: false
+        hint: "카테고리 안에서 단위를 묶는 목차 이름. 예: 부동소수점 표현"
+      - label: 단위 번호
+        name: unit
+        widget: string
+        required: false
+        hint: "목차 안의 순서. 예: 1.1, 1.2. 카테고리 페이지와 이전·다음 단위 연결이 이 번호를 따릅니다."
       - label: 작성일
         name: date
         widget: datetime
@@ -58,7 +68,7 @@ collections:
         widget: number
         value_type: int
         required: false
-        hint: "카테고리 페이지에서 작은 숫자가 먼저 나옵니다. 비워 두면 날짜순입니다."
+        hint: "단위 번호가 같을 때만 쓰는 보조 순서입니다. 보통 비워 둡니다."
       - { label: 태그, name: tags, widget: list, required: false, default: [] }
       - label: 비공개
         name: draft

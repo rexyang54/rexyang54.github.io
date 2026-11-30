@@ -29,7 +29,7 @@ const { posts, showCategory = true } = Astro.props;
               )}
               <time class="muted mono" datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
             </div>
-            <h3>{p.data.title}</h3>
+            <h3>{p.data.unit && <span class="unit mono">{p.data.unit}</span>}{p.data.title}</h3>
             {p.data.description && <p class="muted">{p.data.description}</p>}
           </a>
         </li>
@@ -49,6 +49,7 @@ const { posts, showCategory = true } = Astro.props;
   .cat b { font-size: 12px; }
   h3 { margin: 6px 0 4px; font-size: 1.1rem; line-height: 1.45; transition: color 0.15s; }
   p { margin: 0; font-size: 15px; line-height: 1.6; }
+  .unit { color: var(--muted); font-size: 0.9em; margin-right: 8px; font-weight: 600; }
   .empty {
     border: 1px dashed var(--line); border-radius: var(--radius);
     padding: 48px 20px; text-align: center;

@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Blog from '../../layouts/Blog.astro';
-import { getPublishedPosts, formatDate } from '../../lib/posts';
+import { getPublishedPosts, formatDate, compareUnits } from '../../lib/posts';
 import { categoryById, groupColorIndex } from '../../data/categories';
 
 export async function getStaticPaths() {
@@ -17,7 +17,7 @@ const toc = headings.filter((h) => h.depth === 2);
 // 같은 카테고리 안에서 이전·다음 글
 const siblings = (await getPublishedPosts())
   .filter((p) => p.data.category === post.data.category)
-  .sort((a, b) => (a.data.order ?? 1e9) - (b.data.order ?? 1e9) || a.data.date.valueOf() - b.data.date.valueOf());
+  .sort(compareUnits);
 const idx = siblings.findIndex((p) => p.id === post.id);
 const prev = idx > 0 ? siblings[idx - 1] : undefined;
 const next = idx < siblings.length - 1 ? siblings[idx + 1] : undefined;
@@ -27,6 +27,8 @@ const next = idx < siblings.length - 1 ? siblings[idx + 1] : undefined;
     <header class="post-head">
       <a href={cat ? `/category/${cat.id}/` : '/category/uncategorized/'} class={`crumb g${groupColorIndex(cat?.group)}`}>
         {cat ? <><b class="mono">{cat.id}</b> {cat.name}</> : '미분류'}
+        {post.data.chapter && <span class="muted"> › {post.data.chapter}</span>}
+        {post.data.unit && <span class="muted mono"> · {post.data.unit}</span>}
       </a>
       <h1>{post.data.title}</h1>
       {post.data.description && <p class="muted desc">{post.data.description}</p>}
@@ -51,8 +53,8 @@ const next = idx < siblings.length - 1 ? siblings[idx + 1] : undefined;
 
     {(prev || next) && (
       <nav class="pager">
-        {prev ? <a href={`/posts/${prev.id}/`}><span class="muted">이전 글</span>{prev.data.title}</a> : <span />}
-        {next ? <a href={`/posts/${next.id}/`} class="right"><span class="muted">다음 글</span>{next.data.title}</a> : <span />}
+        {prev ? <a href={`/posts/${prev.id}/`}><span class="muted">이전 단위 {prev.data.unit ?? ''}</span>{prev.data.title}</a> : <span />}
+        {next ? <a href={`/posts/${next.id}/`} class="right"><span class="muted">다음 단위 {next.data.unit ?? ''}</span>{next.data.title}</a> : <span />}
       </nav>
     )}
   </article>
