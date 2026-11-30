@@ -1,0 +1,43 @@
+---
+import Blog from '../../layouts/Blog.astro';
+import PostList from '../../components/PostList.astro';
+import { categories, categoryById, groupById, groupColorIndex } from '../../data/categories';
+import { getPublishedPosts } from '../../lib/posts';
+
+export function getStaticPaths() {
+  return [
+    ...categories.map((c) => ({ params: { id: c.id } })),
+    { params: { id: 'uncategorized' } },
+  ];
+}
+
+const { id } = Astro.params;
+const all = await getPublishedPosts();
+const cat = categoryById(id);
+const group = groupById(cat?.group);
+const posts = (cat ? all.filter((p) => p.data.category === id) : all.filter((p) => !categoryById(p.data.category))).sort(
+  (a, b) => (a.data.order ?? 1e9) - (b.data.order ?? 1e9) || a.data.date.valueOf() - b.data.date.valueOf(),
+);
+const title = cat ? cat.name : '미분류';
+---
+<Blog active={id} title={title} description={cat?.description}>
+  <header class="list-head">
+    {group && <p class={`crumb g${groupColorIndex(group.id)}`}>{group.name} <span class="muted">· {group.description}</span></p>}
+    <div class="row">
+      <h1>{cat && <span class={`cid mono g${groupColorIndex(group?.id)}`}>{cat.id}</span>}{title}</h1>
+      <span class="muted mono">{posts.length}개의 글</span>
+    </div>
+    {cat?.description && <p class="muted desc">{cat.description}</p>}
+  </header>
+  <PostList posts={posts} showCategory={false} />
+</Blog>
+
+<style>
+  .list-head { margin-bottom: 14px; }
+  .crumb { margin: 0 0 4px; font-size: 13.5px; font-weight: 600; }
+  .row { display: flex; align-items: baseline; gap: 12px; }
+  h1 { margin: 0; font-size: 1.5rem; letter-spacing: -0.01em; }
+  .cid { margin-right: 10px; }
+  .row span { font-size: 13px; }
+  .desc { margin: 6px 0 0; font-size: 14.5px; }
+</style>

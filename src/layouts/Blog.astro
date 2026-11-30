@@ -1,0 +1,54 @@
+---
+import Base from './Base.astro';
+import Sidebar from '../components/Sidebar.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  active?: string;
+}
+const { title, description, active } = Astro.props;
+---
+<Base title={title} description={description}>
+  <div class="container blog">
+    <aside class="side-desktop">
+      <Sidebar active={active} />
+    </aside>
+    <details class="side-mobile">
+      <summary>카테고리 <span aria-hidden="true">▾</span></summary>
+      <Sidebar active={active} />
+    </details>
+    <div class="content">
+      <slot />
+    </div>
+  </div>
+</Base>
+
+<style>
+  .blog {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 48px;
+    padding-top: 32px;
+  }
+  .side-desktop { position: sticky; top: 82px; align-self: start; max-height: calc(100vh - 100px); overflow-y: auto; padding-right: 4px; }
+  .side-mobile { display: none; }
+  .content { min-width: 0; max-width: 760px; }
+
+  @media (max-width: 860px) {
+    .blog { grid-template-columns: 1fr; gap: 0; padding-top: 12px; }
+    .side-desktop { display: none; }
+    .side-mobile {
+      display: block; border: 1px solid var(--line); border-radius: var(--radius);
+      background: var(--surface); margin-bottom: 20px;
+    }
+    .side-mobile > summary {
+      cursor: pointer; list-style: none; padding: 10px 14px; font-weight: 600; font-size: 15px;
+      display: flex; justify-content: space-between;
+    }
+    .side-mobile > summary::-webkit-details-marker { display: none; }
+    .side-mobile[open] > summary { border-bottom: 1px solid var(--line); }
+    .side-mobile :global(.sidebar-inner) { padding: 14px; }
+    .side-mobile :global(.cats-title) { display: none; }
+  }
+</style>

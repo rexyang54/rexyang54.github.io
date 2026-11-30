@@ -6,11 +6,12 @@
   --line: #e6e5e0;
   --accent: #2f5bd3;
   --code-bg: #f4f3ef;
-  --layer-A: #8a5a00;
-  --layer-B: #2f5bd3;
-  --layer-C: #1f7a5a;
-  --layer-D: #b03a2e;
-  --layer-E: #6b3fa0;
+  --g1: #8a5a00;
+  --g2: #2f5bd3;
+  --g3: #1f7a5a;
+  --g4: #b03a2e;
+  --g5: #6b3fa0;
+  --g6: #0e7490;
   --radius: 10px;
   --measure: 720px;
   --wide: 1080px;
@@ -28,11 +29,12 @@
     --line: #2b2d31;
     --accent: #7ea2ff;
     --code-bg: #1d1f23;
-    --layer-A: #e0a84a;
-    --layer-B: #7ea2ff;
-    --layer-C: #5cc79d;
-    --layer-D: #f07a6c;
-    --layer-E: #b996ee;
+    --g1: #e0a84a;
+    --g2: #7ea2ff;
+    --g3: #5cc79d;
+    --g4: #f07a6c;
+    --g5: #b996ee;
+    --g6: #5ec8dd;
   }
   .astro-code,
   .astro-code span {
@@ -73,11 +75,12 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   border: 1px solid currentColor;
   line-height: 1.6;
 }
-.layer-A { color: var(--layer-A); }
-.layer-B { color: var(--layer-B); }
-.layer-C { color: var(--layer-C); }
-.layer-D { color: var(--layer-D); }
-.layer-E { color: var(--layer-E); }
+.g1 { color: var(--g1); }
+.g2 { color: var(--g2); }
+.g3 { color: var(--g3); }
+.g4 { color: var(--g4); }
+.g5 { color: var(--g5); }
+.g6 { color: var(--g6); }
 
 /* Prose */
 .prose h2 { font-size: 1.45rem; margin: 2.4em 0 0.6em; line-height: 1.4; }

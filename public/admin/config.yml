@@ -1,0 +1,100 @@
+backend:
+  name: github
+  repo: rexyang54/rexyang54.github.io
+  branch: main
+  commit_messages:
+    create: "글 작성: {{slug}}"
+    update: "글 수정: {{slug}}"
+    delete: "글 삭제: {{slug}}"
+
+site_url: https://rexyang54.github.io
+display_url: https://rexyang54.github.io
+media_folder: public/images
+public_folder: /images
+
+collections:
+  - name: posts
+    label: 글
+    label_singular: 글
+    folder: src/content/posts
+    create: true
+    delete: true
+    extension: md
+    format: frontmatter
+    slug: "{{fields.slug}}"
+    identifier_field: title
+    summary: "{{title}} · {{category}}{{draft | ternary(' · 비공개', '')}}"
+    sortable_fields: [date, title, category]
+    preview_path: "posts/{{fields.slug}}/"
+    fields:
+      - { label: 제목, name: title, widget: string }
+      - label: 주소
+        name: slug
+        widget: string
+        hint: "글 URL에 쓰입니다. 영문 소문자, 숫자, 하이픈만. 예: fp32-bit-layout"
+        pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', '영문 소문자, 숫자, 하이픈만 쓸 수 있습니다']
+      - { label: 요약, name: description, widget: text, required: false }
+      - label: 카테고리
+        name: category
+        widget: relation
+        collection: settings
+        file: categories
+        value_field: "categories.*.id"
+        search_fields: ["categories.*.id", "categories.*.name"]
+        display_fields: ["categories.*.id", "categories.*.name"]
+      - label: 작성일
+        name: date
+        widget: datetime
+        format: YYYY-MM-DD
+        time_format: false
+      - label: 수정일
+        name: updated
+        widget: datetime
+        format: YYYY-MM-DD
+        time_format: false
+        required: false
+      - label: 카테고리 내 순서
+        name: order
+        widget: number
+        value_type: int
+        required: false
+        hint: "카테고리 페이지에서 작은 숫자가 먼저 나옵니다. 비워 두면 날짜순입니다."
+      - { label: 태그, name: tags, widget: list, required: false, default: [] }
+      - label: 비공개
+        name: draft
+        widget: boolean
+        default: false
+        hint: "켜 두면 사이트에 보이지 않습니다. 임시저장 용도입니다."
+      - label: 본문
+        name: body
+        widget: markdown
+        modes: [raw, rich_text]
+        hint: "수식은 $...$, $$...$$ 로 씁니다. 수식이 있는 글은 Markdown 모드에서 편집하세요."
+
+  - name: settings
+    label: 블로그 설정
+    files:
+      - name: categories
+        label: 카테고리 관리
+        file: src/data/categories.json
+        format: json
+        fields:
+          - label: 상위 그룹
+            name: groups
+            widget: list
+            summary: "{{fields.id}} · {{fields.name}}"
+            hint: "사이드바에서 카테고리를 묶는 상위 폴더입니다. 순서를 끌어서 바꿀 수 있습니다."
+            fields:
+              - { label: 그룹 ID, name: id, widget: string, hint: "짧은 영문, 예: D" }
+              - { label: 그룹 이름, name: name, widget: string }
+              - { label: 설명, name: description, widget: string, required: false }
+          - label: 카테고리
+            name: categories
+            widget: list
+            summary: "{{fields.id}} · {{fields.name}} ({{fields.group}})"
+            hint: "카테고리 ID를 바꾸거나 지우면 그 카테고리의 글은 '미분류'로 이동합니다."
+            fields:
+              - { label: 카테고리 ID, name: id, widget: string, hint: "주소에 쓰이는 짧은 영문/숫자, 예: D1" }
+              - { label: 상위 그룹 ID, name: group, widget: string, hint: "위 '상위 그룹'의 그룹 ID 중 하나" }
+              - { label: 카테고리 이름, name: name, widget: string }
+              - { label: 설명, name: description, widget: string, required: false }

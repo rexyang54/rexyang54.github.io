@@ -2,15 +2,16 @@
 title: 글 작성 템플릿
 description: 새 글을 쓸 때 복사해서 쓰는 템플릿이다. draft가 true인 동안은 사이트에 노출되지 않는다.
 date: 2026-11-30
-area: D1
+category: D1
 order: 0
+slug: template
 tags: [template]
 draft: true
 ---
 
 ## 정의
 
-frontmatter의 `area`에는 A1부터 E3까지의 영역 ID 중 하나를 적는다. `order`는 영역 페이지에서 글이 나열되는 순서다.
+frontmatter의 `category`에는 카테고리 ID 하나를 적는다. `order`는 카테고리 페이지에서 글이 나열되는 순서다.
 
 ## 수식
 

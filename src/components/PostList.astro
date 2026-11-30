@@ -1,43 +1,57 @@
 ---
-import type { CollectionEntry } from 'astro:content';
-import { areaById, layerOf } from '../data/taxonomy';
+import type { Post } from '../lib/posts';
+import { formatDate } from '../lib/posts';
+import { categoryById, groupColorIndex } from '../data/categories';
 
 interface Props {
-  posts: CollectionEntry<'posts'>[];
-  showArea?: boolean;
+  posts: Post[];
+  showCategory?: boolean;
 }
-const { posts, showArea = true } = Astro.props;
-const fmt = (d: Date) =>
-  d.toLocaleDateString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'Asia/Seoul' });
+const { posts, showCategory = true } = Astro.props;
 ---
-<ul class="post-list">
-  {posts.map((p) => {
-    const area = areaById(p.data.area);
-    const layer = layerOf(p.data.area);
-    return (
-      <li>
-        <a href={`/posts/${p.id}/`} class="item">
-          <div class="meta">
-            {showArea && <span class:list={['area-badge', `layer-${layer?.id}`]}>{p.data.area}</span>}
-            {showArea && <span class="muted area-name">{area?.name}</span>}
-            <time class="muted mono" datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time>
-          </div>
-          <h3>{p.data.title}</h3>
-          <p class="muted">{p.data.description}</p>
-        </a>
-      </li>
-    );
-  })}
-</ul>
+{posts.length === 0 ? (
+  <div class="empty">
+    <p>아직 등록된 글이 없습니다.</p>
+    <p class="muted">글이 올라오면 이곳에 목록이 표시됩니다.</p>
+  </div>
+) : (
+  <ul class="post-list">
+    {posts.map((p) => {
+      const cat = categoryById(p.data.category);
+      return (
+        <li>
+          <a href={`/posts/${p.id}/`} class="item">
+            <div class="meta">
+              {showCategory && (
+                <span class={`cat g${groupColorIndex(cat?.group)}`}>
+                  {cat ? <><b class="mono">{cat.id}</b> {cat.name}</> : '미분류'}
+                </span>
+              )}
+              <time class="muted mono" datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
+            </div>
+            <h3>{p.data.title}</h3>
+            {p.data.description && <p class="muted">{p.data.description}</p>}
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+)}
 
 <style>
-  .post-list { list-style: none; padding: 0; margin: 0; }
+  .post-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
   .post-list li { border-bottom: 1px solid var(--line); }
-  .item { display: block; padding: 20px 0; color: var(--text); }
+  .item { display: block; padding: 18px 0; color: var(--text); }
   .item:hover { text-decoration: none; }
   .item:hover h3 { color: var(--accent); }
-  .meta { display: flex; align-items: center; gap: 8px; font-size: 13px; flex-wrap: wrap; }
-  .area-name { margin-right: auto; }
-  h3 { margin: 6px 0 4px; font-size: 1.12rem; line-height: 1.45; transition: color 0.15s; }
+  .meta { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+  .cat { margin-right: auto; }
+  .cat b { font-size: 12px; }
+  h3 { margin: 6px 0 4px; font-size: 1.1rem; line-height: 1.45; transition: color 0.15s; }
   p { margin: 0; font-size: 15px; line-height: 1.6; }
+  .empty {
+    border: 1px dashed var(--line); border-radius: var(--radius);
+    padding: 48px 20px; text-align: center;
+  }
+  .empty p { margin: 0 0 4px; }
 </style>

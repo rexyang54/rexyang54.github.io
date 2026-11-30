@@ -1,16 +1,16 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { areaIds } from './data/taxonomy';
 
 const posts = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/posts' }),
   schema: z.object({
     title: z.string(),
-    description: z.string(),
+    description: z.string().default(''),
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
-    area: z.enum(areaIds),
+    // 카테고리는 관리자 화면에서 바뀔 수 있으므로 문자열로 받고, 없는 ID는 '미분류'로 처리한다
+    category: z.string().default(''),
     order: z.number().optional(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),

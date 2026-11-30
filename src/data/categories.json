@@ -1,0 +1,133 @@
+{
+  "groups": [
+    {
+      "id": "A",
+      "name": "기반 이론",
+      "description": "왜 학습이 되는가"
+    },
+    {
+      "id": "B",
+      "name": "모델",
+      "description": "무엇을 계산하는가"
+    },
+    {
+      "id": "C",
+      "name": "데이터와 평가",
+      "description": "무엇으로 배우고 어떻게 재는가"
+    },
+    {
+      "id": "D",
+      "name": "시스템",
+      "description": "하드웨어 위에서 어떻게 도는가"
+    },
+    {
+      "id": "E",
+      "name": "응용",
+      "description": "무엇을 만드는가"
+    }
+  ],
+  "categories": [
+    {
+      "id": "A1",
+      "group": "A",
+      "name": "수학",
+      "description": "선형대수, 행렬미분, 확률과 통계, 정보이론, 최적화 이론"
+    },
+    {
+      "id": "A2",
+      "group": "A",
+      "name": "학습 이론과 고전 ML",
+      "description": "일반화, bias-variance, 정규화, 평가지표, 트리와 SVM, 클러스터링"
+    },
+    {
+      "id": "B1",
+      "group": "B",
+      "name": "신경망 학습 원리",
+      "description": "역전파, 초기화, 옵티마이저, 학습 불안정성"
+    },
+    {
+      "id": "B2",
+      "group": "B",
+      "name": "아키텍처",
+      "description": "CNN, RNN, Transformer, SSM, MoE, attention 변형, 위치 인코딩"
+    },
+    {
+      "id": "B3",
+      "group": "B",
+      "name": "생성 모델",
+      "description": "자기회귀, VAE, GAN, diffusion, flow matching"
+    },
+    {
+      "id": "B4",
+      "group": "B",
+      "name": "학습 패러다임",
+      "description": "자기지도학습, 전이학습과 PEFT, 강화학습 기초, 정렬, 증류, scaling law"
+    },
+    {
+      "id": "B5",
+      "group": "B",
+      "name": "해석가능성과 안전",
+      "description": "probing, 회로 분석, 견고성, red teaming"
+    },
+    {
+      "id": "C1",
+      "group": "C",
+      "name": "데이터",
+      "description": "수집, 정제, 중복제거, 토크나이저, 데이터 혼합, 합성 데이터"
+    },
+    {
+      "id": "C2",
+      "group": "C",
+      "name": "평가",
+      "description": "벤치마크 설계와 오염, LLM-as-judge, 통계적 유의성, A/B 테스트"
+    },
+    {
+      "id": "D1",
+      "group": "D",
+      "name": "수치와 하드웨어",
+      "description": "부동소수점, GPU 실행 모델, 메모리 계층, roofline, 인터커넥트"
+    },
+    {
+      "id": "D2",
+      "group": "D",
+      "name": "커널과 컴파일러",
+      "description": "CUDA, Triton, GEMM과 attention 커널, 연산 융합, torch.compile"
+    },
+    {
+      "id": "D3",
+      "group": "D",
+      "name": "분산과 통신",
+      "description": "collective 통신, DP, ZeRO, FSDP, TP, PP, EP"
+    },
+    {
+      "id": "D4",
+      "group": "D",
+      "name": "학습 시스템",
+      "description": "학습 메모리 계산, 혼합 정밀도 학습, checkpointing, MFU, 장애 복구"
+    },
+    {
+      "id": "D5",
+      "group": "D",
+      "name": "추론 시스템",
+      "description": "KV 캐시, 배칭, 양자화 적용, speculative decoding, 서빙, 온디바이스"
+    },
+    {
+      "id": "E1",
+      "group": "E",
+      "name": "도메인 태스크",
+      "description": "검출과 분할, NLP, 음성, VLM, 추천과 검색"
+    },
+    {
+      "id": "E2",
+      "group": "E",
+      "name": "LLM 응용",
+      "description": "RAG, 에이전트와 tool use, 파인튜닝 전략"
+    },
+    {
+      "id": "E3",
+      "group": "E",
+      "name": "ML 시스템 디자인과 MLOps",
+      "description": "설계 면접, 피처 스토어, 모니터링, 드리프트"
+    }
+  ]
+}

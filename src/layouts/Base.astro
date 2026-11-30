@@ -12,11 +12,10 @@ const { title, description = 'AI 직무에 필요한 개념을 수식과 하드�
 const fullTitle = title ? `${title} | ${siteTitle}` : siteTitle;
 const path = Astro.url.pathname;
 const nav = [
-  { href: '/', label: '지도' },
-  { href: '/posts/', label: '전체 글' },
+  { href: '/', label: '블로그' },
   { href: '/about/', label: '소개' },
 ];
-const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+const isActive = (href: string) => (href === '/' ? !path.startsWith('/about') : path.startsWith(href));
 ---
 <!doctype html>
 <html lang="ko">
@@ -54,9 +53,9 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       <slot />
     </main>
     <footer class="site-footer">
-      <div class="container">
-        <span class="muted">© {new Date().getFullYear()} Rex · </span>
-        <a href="https://github.com/rexyang54">GitHub</a>
+      <div class="container foot">
+        <span class="muted">© {new Date().getFullYear()} Rex · <a href="https://github.com/rexyang54">GitHub</a></span>
+        <a class="muted admin" href="/admin/">관리</a>
       </div>
     </footer>
   </body>
@@ -64,20 +63,23 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 
 <style>
   .site-header {
-    position: sticky; top: 0; z-index: 10;
+    position: sticky; top: 0; z-index: 20;
     background: color-mix(in srgb, var(--bg) 88%, transparent);
     backdrop-filter: saturate(150%) blur(8px);
     border-bottom: 1px solid var(--line);
   }
   .bar { display: flex; align-items: center; justify-content: space-between; height: 58px; gap: 16px; }
   .brand { display: flex; align-items: baseline; gap: 10px; color: var(--text); text-decoration: none; }
+  .brand:hover { text-decoration: none; }
   .brand-mark { font-weight: 700; font-size: 18px; }
   .brand-sub { font-size: 13px; color: var(--muted); }
   nav { display: flex; gap: 18px; font-size: 15px; }
   nav a { color: var(--muted); }
   nav a.active, nav a:hover { color: var(--text); text-decoration: none; }
   main { min-height: calc(100vh - 160px); }
-  .site-footer { border-top: 1px solid var(--line); margin-top: 80px; padding: 28px 0; font-size: 14px; }
+  .site-footer { border-top: 1px solid var(--line); margin-top: 64px; padding: 24px 0; font-size: 14px; }
+  .foot { display: flex; justify-content: space-between; }
+  .admin { font-size: 13px; }
   @media (max-width: 560px) {
     .brand-sub { display: none; }
   }
